@@ -1,0 +1,89 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #081d30;
+  --energy: #075985;
+  --volt: #76c442;
+  --ice: #f5f8fa;
+  --graphite: #19232d;
+  --nav-h: 76px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    @apply bg-ice text-graphite font-sans antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { @apply font-display; font-weight: 500; }
+  ::selection { background: var(--volt); color: var(--navy); }
+  :focus-visible { outline: 2px solid var(--volt); outline-offset: 3px; border-radius: 2px; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-graphite-500;
+  }
+  .eyebrow-dark { @apply font-mono text-[11px] uppercase tracking-[0.22em] text-ice/55; }
+  .rule { @apply h-px w-full bg-graphite/10; }
+  .rule-dark { @apply h-px w-full bg-white/10; }
+  .btn {
+    @apply relative inline-flex items-center gap-3 whitespace-nowrap px-6 py-3.5 text-[14px] font-medium tracking-[-0.005em] transition-[background,color,transform,box-shadow] duration-300 ease-expo;
+  }
+  .btn-primary { @apply bg-volt text-navy hover:bg-[#8AD45A]; }
+  .btn-dark { @apply bg-navy text-ice hover:bg-navy-800; }
+  .btn-ghost-light { @apply border border-white/25 text-ice hover:border-white/60 hover:bg-white/5; }
+  .btn-ghost-dark { @apply border border-graphite/20 text-graphite hover:border-graphite/60; }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+  .spec-row { @apply grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 border-b border-graphite/10 py-3.5 text-[14px]; }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .grid-lines-light {
+    background-image:
+      linear-gradient(to right, rgba(8,29,48,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(8,29,48,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .field {
+    @apply w-full border-0 border-b border-graphite/25 bg-transparent px-0 py-3 text-[15px] text-graphite placeholder:text-graphite-400 focus:border-navy focus:outline-none focus:ring-0;
+  }
+}
+
+/* Reveal primitives (driven by GSAP; visible by default without JS) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+.js [data-reveal="fade"] { transform: none; }
+.reduced-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
+
+/* Energy dash animation for SVG paths */
+@keyframes dash { to { stroke-dashoffset: -200; } }
+.energy-dash { stroke-dasharray: 6 194; animation: dash 3.2s linear infinite; }
+@keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
